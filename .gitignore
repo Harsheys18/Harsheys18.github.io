@@ -1,0 +1,9 @@
+.claude/*
+
+# CV source, kept private. The site links Harshitha_Inampudi_CV.pdf instead.
+resume.tex
+
+# Camera originals. HEIC does not render in Chrome/Firefox/Edge.
+# The web-ready crop is images/profile.jpg.
+*.HEIC
+*.heic

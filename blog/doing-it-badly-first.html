@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c2a25">
+    <meta name="description" content="Why it helps to build a small, wrong version before you feel ready.">
+    <title>In Praise of Doing It Badly First | Harshitha Inampudi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="p-post">
+    <header class="site-header">
+        <div class="page header-row">
+            <a href="../index.html" class="site-title">Harshitha Inampudi</a>
+            <nav class="site-nav">
+                <a href="../index.html">Home</a>
+                <a href="../research.html">Research</a>
+                <a href="../experience.html">Experience</a>
+                <a class="active" href="../blogs.html">Blogs</a>
+                <a href="../musings.html">Musings</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page page-narrow main">
+        <div class="band">
+        <a class="back-link" href="../blogs.html">All posts</a>
+
+        <div class="post-head">
+            <p class="blog-kicker"><span class="topic">Research Practice</span><span class="dot">&bull;</span><span>3 Jun 2026</span><span class="dot">&bull;</span><span>4 min read</span></p>
+            <h1 class="post-title">In Praise of Doing It Badly First</h1>
+            <p class="post-standfirst">Why it helps to build a small, wrong version before you feel ready.</p>
+            <p class="post-updated">Expanded with references in December 2026</p>
+        </div>
+        </div>
+
+        <div class="post-body">
+            <p>Sometimes I read a paper and follow every step, and I feel that I have understood it. Then I open an empty file to write the code, and I do not know how to start.</p>
+            <p>So now I start building early, even if the first version is bad. In this post I explain why this helps, with examples from my own work and from research.</p>
+            <h2>We often think we understand more than we do</h2>
+            <p>Rozenblit and Keil <a class="cite" href="#ref-1">[1]</a> tested this with everyday objects, such as a zip or a flush toilet. They did it in three steps:</p>
+            <ul>
+                <li>People rated how well they understood the object.</li>
+                <li>They wrote down how it works, step by step.</li>
+                <li>They rated their understanding again.</li>
+            </ul>
+            <p>The second rating was lower. When people had to explain the object, they found the parts they did not know. The authors call this the illusion of explanatory depth.</p>
+            <p>Writing code is similar. When we read a paper, it is easy to skip a step without noticing. When we write the code, we cannot skip it, because the code will not run.</p>
+            <h2>Example 1: The noise schedule</h2>
+            <p>For a course, I implemented diffusion models on MNIST, a dataset of handwritten digits. A diffusion model <a class="cite" href="#ref-2">[2]</a> adds noise to an image step by step, and learns to remove it. After training, it can start from pure noise and make a new image.</p>
+            <p>The noise schedule decides how much noise we add at each step. In a paper this can be just one line, so it is easy to think that it is not important. But when I compared different schedules, the results changed a lot.</p>
+            <p>Research says the same. Nichol and Dhariwal <a class="cite" href="#ref-3">[3]</a> proposed a new schedule, because the usual one destroys small images too quickly. Chen <a class="cite" href="#ref-4">[4]</a> shows that the best schedule depends on the task, for example on the size of the image. D3PM <a class="cite" href="#ref-5">[5]</a> is a diffusion model for discrete data such as text. There, the choice of how to add noise is also important.</p>
+            <p>I could have read all this first. But I understood why it matters only after I saw it in my own results.</p>
+            <h2>Example 2: Small details in RL</h2>
+            <p>PPO <a class="cite" href="#ref-6">[6]</a> is a popular reinforcement learning algorithm. Its main idea is short and can be written in one equation. But working code also has many small details. For example, we have to decide how to scale the rewards, and how to set the first weights of the network.</p>
+            <p>Engstrom et al. <a class="cite" href="#ref-7">[7]</a> tested how much these details matter. They compared PPO with TRPO, an older algorithm. They found that most of the improvement of PPO came from these small details, and not from the main idea. If we only read the main idea, we would not know this.</p>
+            <h2>Example 3: The quadcopter</h2>
+            <p>In first year, six of us built a quadcopter for our Makerspace course. On paper, you choose the motors and propellers from a table. In practice, we had to change parts and try again many times. The first version did not have to be good. It only had to show us what to fix next.</p>
+            <h2>Does struggling first help us learn?</h2>
+            <p>Kapur <a class="cite" href="#ref-8">[8]</a> studied this with 11th-grade students in India who were solving physics problems in groups. Some groups got clear, well-structured problems. Other groups got open problems and no extra help.</p>
+            <p>The groups with the open problems struggled, and their solutions were worse. But later, when all the students solved problems alone, the students from these groups did better. Kapur calls this productive failure.</p>
+            <p>This does not mean that failing is enough. The students learned because they also worked on clear problems afterwards. In the same way, we should try first, and then go back to the paper. The paper is easier to understand when we already know where we got stuck.</p>
+            <h2>Teaching also shows the gaps</h2>
+            <p>I made a small Flappy Bird environment so that the students I was mentoring could train their own RL agent. I thought I knew the Bellman equations well. But when a student asks a simple question, you find out if you really understand it, or if you only remember the formula.</p>
+            <p>Teaching also makes us work harder. Chase et al. <a class="cite" href="#ref-9">[9]</a> asked school students to teach a computer character. The students made more effort to learn for the character than for themselves. The authors call this the prot&eacute;g&eacute; effect.</p>
+            <h2>How to start</h2>
+            <ul>
+                <li><strong>Make it small.</strong> Use two states, ten samples or one dimension. When the problem is small, you can check the answer by hand.</li>
+                <li><strong>Make it run first.</strong> It can be slow and wrong at the beginning. You can improve it later.</li>
+                <li><strong>Note what broke.</strong> Each error shows one thing you did not understand.</li>
+                <li><strong>Go back to the paper.</strong> Now you know which part to read carefully.</li>
+                <li><strong>Explain it to someone.</strong> If you cannot explain a step, you have found the next thing to learn.</li>
+            </ul>
+            <h2>Conclusion</h2>
+            <p>Reading is important, but it does not show us what we have missed. A bad first version does. So it is better to start early with something small, and then improve it.</p>
+            <section class="references">
+                <h2>References</h2>
+                <ol>
+                    <li id="ref-1">L. Rozenblit, F. Keil (2002). <a href="https://doi.org/10.1207/s15516709cog2605_1" target="_blank" rel="noopener noreferrer">The misunderstood limits of folk science: an illusion of explanatory depth</a>. Cognitive Science, 26(5), 521&ndash;562.</li>
+                    <li id="ref-2">J. Ho, A. Jain, P. Abbeel (2020). <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">Denoising Diffusion Probabilistic Models</a>. arXiv:2006.11239.</li>
+                    <li id="ref-3">A. Nichol, P. Dhariwal (2021). <a href="https://arxiv.org/abs/2102.09672" target="_blank" rel="noopener noreferrer">Improved Denoising Diffusion Probabilistic Models</a>. arXiv:2102.09672.</li>
+                    <li id="ref-4">T. Chen (2023). <a href="https://arxiv.org/abs/2301.10972" target="_blank" rel="noopener noreferrer">On the Importance of Noise Scheduling for Diffusion Models</a>. arXiv:2301.10972.</li>
+                    <li id="ref-5">J. Austin, D. D. Johnson, J. Ho, D. Tarlow, R. van den Berg (2021). <a href="https://arxiv.org/abs/2107.03006" target="_blank" rel="noopener noreferrer">Structured Denoising Diffusion Models in Discrete State-Spaces</a>. arXiv:2107.03006.</li>
+                    <li id="ref-6">J. Schulman, F. Wolski, P. Dhariwal, A. Radford, O. Klimov (2017). <a href="https://arxiv.org/abs/1707.06347" target="_blank" rel="noopener noreferrer">Proximal Policy Optimization Algorithms</a>. arXiv:1707.06347.</li>
+                    <li id="ref-7">L. Engstrom, A. Ilyas, S. Santurkar, et al. (2020). <a href="https://arxiv.org/abs/2005.12729" target="_blank" rel="noopener noreferrer">Implementation Matters in Deep Policy Gradients: A Case Study on PPO and TRPO</a>. arXiv:2005.12729.</li>
+                    <li id="ref-8">M. Kapur (2008). <a href="https://doi.org/10.1080/07370000802212669" target="_blank" rel="noopener noreferrer">Productive Failure</a>. Cognition and Instruction, 26(3), 379&ndash;424.</li>
+                    <li id="ref-9">C. C. Chase, D. B. Chin, M. A. Oppezzo, D. L. Schwartz (2009). <a href="https://doi.org/10.1007/s10956-009-9180-4" target="_blank" rel="noopener noreferrer">Teachable Agents and the Prot&eacute;g&eacute; Effect: Increasing the Effort Towards Learning</a>. Journal of Science Education and Technology, 18(4), 334&ndash;352.</li>
+                </ol>
+            </section>
+        </div>
+
+        <div class="post-nav">
+            <a class="back-link" href="../blogs.html">All posts</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page footer-row">
+            <span>&copy; <span id="year"></span> Harshitha Inampudi</span>
+            <nav class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="../research.html">Research</a>
+                <a href="../experience.html">Experience</a>
+                <a href="../musings.html">Musings</a>
+                <a href="https://github.com/Harsheys18" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

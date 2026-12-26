@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c2a25">
+    <meta name="description" content="Why a good average is not enough for a robot, and how we can ask for a proof instead.">
+    <title>Working Is Not the Same as Being Right | Harshitha Inampudi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="p-post">
+    <header class="site-header">
+        <div class="page header-row">
+            <a href="../index.html" class="site-title">Harshitha Inampudi</a>
+            <nav class="site-nav">
+                <a href="../index.html">Home</a>
+                <a href="../research.html">Research</a>
+                <a href="../experience.html">Experience</a>
+                <a class="active" href="../blogs.html">Blogs</a>
+                <a href="../musings.html">Musings</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page page-narrow main">
+        <div class="band">
+        <a class="back-link" href="../blogs.html">All posts</a>
+
+        <div class="post-head">
+            <p class="blog-kicker"><span class="topic">AI &amp; Safety</span><span class="dot">&bull;</span><span>12 Sept 2026</span><span class="dot">&bull;</span><span>5 min read</span></p>
+            <h1 class="post-title">Working Is Not the Same as Being Right</h1>
+            <p class="post-standfirst">Why a good average is not enough for a robot, and how we can ask for a proof instead.</p>
+            <p class="post-updated">Expanded with references in December 2026</p>
+        </div>
+        </div>
+
+        <div class="post-body">
+            <p>In the summer of 2025 I worked on safe reinforcement learning (RL) at NTU Singapore. In safe RL, an agent has to finish a task without entering dangerous areas, which we call hazards. For example, a robot has to reach a goal in a room, and there are some spots on the floor it must avoid.</p>
+            <p>During training, I saw the same thing many times. The agent learned the task, and then it slowly started entering the hazards again. The reward was still high. So if you only looked at the reward, you would think the agent was working well.</p>
+            <p>In this post I explain why this happens, why more testing does not fully solve it, and what a proof of safety looks like.</p>
+            <h2>How safe RL works</h2>
+            <p>The agent gets two signals. The reward tells it how well it is doing the task. The cost tells it how much time it spends in hazards. We want a high reward, while the cost stays below a limit:</p>
+            <p class="eq">maximise &nbsp;J<sub>R</sub> &nbsp;&nbsp;subject to&nbsp;&nbsp; J<sub>C</sub> &le; d</p>
+            <p>Here, J<sub>R</sub> is the average reward, J<sub>C</sub> is the average cost, and d is the limit we choose.</p>
+            <p>The important word is average. Suppose the limit is 25 and we run the robot 100 times. In 95 runs the cost is 0, and in 5 runs the cost is 400. The average cost is 20, so the limit is satisfied. But in 5 runs the robot spent a long time in the hazards.</p>
+            <h2>Why the agent goes back to the hazards</h2>
+            <p>A common way to keep the cost below the limit is a Lagrange multiplier, &lambda;. It is a number that decides how much the agent cares about the cost compared to the reward. We update it during training:</p>
+            <ul>
+                <li>If the cost is above the limit, &lambda; goes up, and the agent becomes more careful.</li>
+                <li>If the cost is below the limit, &lambda; goes down, and the agent takes more risk.</li>
+            </ul>
+            <p>So the agent can become careful, then risky, then careful again. Stooke et al. <a class="cite" href="#ref-1">[1]</a> study this problem. They show that the usual update of &lambda; makes the cost go up and down and cross the limit during training. They fix it with a PID controller, which is a standard tool in control theory.</p>
+            <p>Another method is Constrained Policy Optimization (CPO) <a class="cite" href="#ref-2">[2]</a>. It tries to stay close to the limit at every update, and not only at the end of training. Ray et al. <a class="cite" href="#ref-3">[3]</a> compared these methods on Safety Gym, which is a set of safe RL tasks. There, CPO did worse than the simpler Lagrangian methods.</p>
+            <p>There is one more problem. &lambda; is the same everywhere in the room, but the risk is not. A robot right next to a hazard should be much more careful than a robot in an empty corner. I tried to handle this by making the cost increase smoothly near a hazard, using the robot's LiDAR readings. But the limit was still on the average cost.</p>
+            <h2>Why more testing is not enough</h2>
+            <p>We can also run the robot many times and count the failures. This is useful, but it needs a lot of runs. If a robot has no failures in n runs, we can say with 95% confidence that its failure rate is below about 3/n. So after 1000 runs without a failure, the robot could still fail about 3 times in every 1000 runs.</p>
+            <p>For self-driving cars, a RAND report from 2016 <a class="cite" href="#ref-4">[4]</a> calculated how far the cars must drive to show that they are safe. The answer was hundreds of millions of miles, and in some cases hundreds of billions. RAND has since lowered these numbers, but for severe crashes they are still very large.</p>
+            <p>Also, the tests only cover the conditions we tested in. If the floor or the lighting changes, we have to test again.</p>
+            <h2>What a proof looks like</h2>
+            <p>A proof covers all the runs at once, so we do not have to try them one by one. One way to get a proof is a barrier certificate <a class="cite" href="#ref-5">[5]</a>. You can think of it as a fence between the robot and the unsafe area. It is a function with three properties:</p>
+            <ul>
+                <li>It is zero or negative at every place where the robot can start.</li>
+                <li>It is positive in the unsafe area.</li>
+                <li>It never goes from negative to positive when the robot moves.</li>
+            </ul>
+            <p>If we find such a function, the robot can never reach the unsafe area.</p>
+            <p>A closure certificate <a class="cite" href="#ref-6">[6]</a> extends this idea. It takes two states and tells us whether the system may go from the first one to the second. With this we can also prove other properties, such as "the robot visits A before B". Neural networks can be used to represent these certificates <a class="cite" href="#ref-7">[7]</a>.</p>
+            <p>From January to May 2026, I worked on closure certificates with Prof. Akshay and Prof. Krishna. Our method has two steps:</p>
+            <ul>
+                <li><strong>Predict.</strong> A neural network predicts the certificate. This is fast, but the network can make mistakes.</li>
+                <li><strong>Check.</strong> A separate checker, which uses Bernstein polynomials, verifies that the certificate is correct. If it is not correct, we do not use it.</li>
+            </ul>
+            <p>So a mistake by the network cannot give us a wrong proof.</p>
+            <figure class="post-figure"><img src="../assets/figs/closure-certificates.png" alt="Three plots of certified regions for a pendulum, an ordering property and a recurrence property" loading="lazy"><figcaption>Certified regions from our closure certificates project.</figcaption></figure>
+            <h2>What a proof does not cover</h2>
+            <p>Proofs also have limits. At present our method works only on small systems. If we do not find a certificate, the system may still be safe, and we just do not know. And the proof is about a mathematical model of the robot. For example, if the model ignores friction, the proof does not tell us what happens on a slippery floor.</p>
+            <p>The table compares the three approaches.</p>
+            <div class="table-wrap"><table><thead><tr><th>Approach</th><th>What it tells us</th><th>What it does not tell us</th></tr></thead><tbody><tr><td>Testing</td><td>Failures are rare in the conditions we tested</td><td>What happens in other conditions</td></tr><tr><td>Safe RL</td><td>The average cost is near the limit</td><td>What happens in one particular run</td></tr><tr><td>Certificate</td><td>The model never reaches the unsafe area</td><td>Whether the model matches the real robot</td></tr></tbody></table></div>
+            <h2>Conclusion</h2>
+            <p>A robot that works in most of the runs is not the same as a robot that is safe. Testing, safe RL and proofs are all useful, but each one tells us something different. So when we say a robot is safe, we should also say how we know it.</p>
+            <section class="references">
+                <h2>References</h2>
+                <ol>
+                    <li id="ref-1">A. Stooke, J. Achiam, P. Abbeel (2020). <a href="https://arxiv.org/abs/2007.03964" target="_blank" rel="noopener noreferrer">Responsive Safety in Reinforcement Learning by PID Lagrangian Methods</a>. arXiv:2007.03964.</li>
+                    <li id="ref-2">J. Achiam, D. Held, A. Tamar, P. Abbeel (2017). <a href="https://arxiv.org/abs/1705.10528" target="_blank" rel="noopener noreferrer">Constrained Policy Optimization</a>. arXiv:1705.10528.</li>
+                    <li id="ref-3">A. Ray, J. Achiam, D. Amodei (2019). <a href="https://cdn.openai.com/safexp-short.pdf" target="_blank" rel="noopener noreferrer">Benchmarking Safe Exploration in Deep Reinforcement Learning</a>. OpenAI.</li>
+                    <li id="ref-4">N. Kalra, S. M. Paddock (2016). <a href="https://doi.org/10.7249/RR1478" target="_blank" rel="noopener noreferrer">Driving to Safety: How Many Miles of Driving Would It Take to Demonstrate Autonomous Vehicle Reliability?</a>. RAND Corporation.</li>
+                    <li id="ref-5">S. Prajna, A. Jadbabaie (2004). <a href="https://doi.org/10.1007/978-3-540-24743-2_32" target="_blank" rel="noopener noreferrer">Safety Verification of Hybrid Systems Using Barrier Certificates</a>. HSCC 2004.</li>
+                    <li id="ref-6">V. Murali, A. Trivedi, M. Zamani (2024). <a href="https://doi.org/10.1145/3641513.3650120" target="_blank" rel="noopener noreferrer">Closure Certificates</a>. HSCC 2024.</li>
+                    <li id="ref-7">A. Nadali, V. Murali, A. Trivedi, M. Zamani (2024). <a href="https://doi.org/10.1609/aaai.v38i19.30141" target="_blank" rel="noopener noreferrer">Neural Closure Certificates</a>. AAAI 2024.</li>
+                </ol>
+            </section>
+        </div>
+
+        <div class="post-nav">
+            <a class="back-link" href="../blogs.html">All posts</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page footer-row">
+            <span>&copy; <span id="year"></span> Harshitha Inampudi</span>
+            <nav class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="../research.html">Research</a>
+                <a href="../experience.html">Experience</a>
+                <a href="../musings.html">Musings</a>
+                <a href="https://github.com/Harsheys18" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

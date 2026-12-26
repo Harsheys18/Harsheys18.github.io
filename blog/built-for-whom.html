@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c2a25">
+    <meta name="description" content="Why many AI tools do not work well for many people, and what I am learning from building Sakhi.">
+    <title>Built for Whom? | Harshitha Inampudi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="p-post">
+    <header class="site-header">
+        <div class="page header-row">
+            <a href="../index.html" class="site-title">Harshitha Inampudi</a>
+            <nav class="site-nav">
+                <a href="../index.html">Home</a>
+                <a href="../research.html">Research</a>
+                <a href="../experience.html">Experience</a>
+                <a class="active" href="../blogs.html">Blogs</a>
+                <a href="../musings.html">Musings</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page page-narrow main">
+        <div class="band">
+        <a class="back-link" href="../blogs.html">All posts</a>
+
+        <div class="post-head">
+            <p class="blog-kicker"><span class="topic">Technology &amp; Society</span><span class="dot">&bull;</span><span>19 Jul 2026</span><span class="dot">&bull;</span><span>4 min read</span></p>
+            <h1 class="post-title">Built for Whom?</h1>
+            <p class="post-standfirst">Why many AI tools do not work well for many people, and what I am learning from building Sakhi.</p>
+            <p class="post-updated">Expanded with references in December 2026</p>
+        </div>
+        </div>
+
+        <div class="post-body">
+            <p>I am building Sakhi, a social robot, with my team at IIT Bombay. Many people feel lonely and do not have anyone to talk to. Sakhi is a robot they can talk to in their own language.</p>
+            <p>When we started, we thought mostly about the technology: which model to use, how to process speech, and how fast the robot should reply. Then we spent weeks talking to people across Mumbai, and this changed what we were building.</p>
+            <p>We had been designing for people like us, who are comfortable with English and with new technology. Many of the people who need such a robot are not like us. In this post I explain where this gap comes from, and what research says about it.</p>
+            <h2>Most languages have very little data</h2>
+            <p>AI models learn from data, so a model works well only in languages that have a lot of data. There are more than 7000 languages in the world. Joshi et al. <a class="cite" href="#ref-1">[1]</a> show that only a very small number of them are well represented in language technology.</p>
+            <p>For example, English has a huge amount of text on the internet, so a model can learn it well. A language that people mostly speak, and rarely write online, has very little text. The same model will then work badly in that language, even if millions of people speak it.</p>
+            <h2>Some languages cost more</h2>
+            <p>A language model does not read whole words. It first cuts the text into small pieces called tokens. A common English word is often one token, but a word in another language may be cut into many tokens.</p>
+            <p>Petrov et al. <a class="cite" href="#ref-2">[2]</a> translated the same text into different languages and counted the tokens. For some languages, the number was up to 15 times higher. This causes two problems:</p>
+            <ul>
+                <li><strong>Price.</strong> Many companies charge for each token. Ahia et al. <a class="cite" href="#ref-3">[3]</a> studied 22 languages and found that speakers of many of them pay more for the same content.</li>
+                <li><strong>Speed.</strong> More tokens take more time. For a robot like Sakhi, this means the person has to wait longer for a reply.</li>
+            </ul>
+            <h2>Speech is harder than text</h2>
+            <p>Sakhi has to understand speech, and speech systems do not work equally well for everyone. Koenecke et al. <a class="cite" href="#ref-4">[4]</a> tested five speech recognition systems, from Amazon, Apple, Google, IBM and Microsoft, on interviews in the US. For white speakers, the systems got about 19 out of 100 words wrong. For Black speakers, they got about 35 out of 100 words wrong. Both groups were speaking English.</p>
+            <p>In India there are many languages, and each one is spoken differently in different places. People also mix languages, and use Hindi and English in the same sentence. So a speech system for India needs data from many kinds of people.</p>
+            <p>IndicVoices <a class="cite" href="#ref-5">[5]</a> is a dataset that tries to do this. It has 7348 hours of speech from 16,237 speakers, in 22 Indian languages and 145 districts. Only 9% of it is people reading a text aloud. The rest is natural speech, which is closer to how people will talk to a robot.</p>
+            <h2>The place also matters</h2>
+            <p>A system can also fail because of where it is used. At my desk the room is quiet, so speech recognition works well. In a home there can be a fan, a television, a pressure cooker and three people talking at the same time. If Sakhi works only in a quiet room, it will not be useful in most homes.</p>
+            <p>There are other things that we assume without noticing:</p>
+            <ul>
+                <li>that the internet is always fast,</li>
+                <li>that each person has their own phone,</li>
+                <li>that the person will try again if the robot does not understand.</li>
+            </ul>
+            <p>If these are true for us, we do not think about them. But they are not true for everyone.</p>
+            <h2>Can a robot help with loneliness?</h2>
+            <p>There is some evidence that it can. Robinson et al. <a class="cite" href="#ref-6">[6]</a> did a study with Paro, a robot that looks like a baby seal. There were 40 older people from a care home and hospital in New Zealand. One group spent time with Paro twice a week for 12 weeks, and the other group did their normal activities. Loneliness went down more in the group with Paro. The residents also talked to each other about the robot.</p>
+            <p>But this was a small study, and Paro does not talk. Sakhi is a different robot for different people, so we cannot assume that the result will be the same. We have to test it with the people who will use it.</p>
+            <h2>Conclusion</h2>
+            <p>A tool works best for the people its makers had in mind. If those people are only like the makers, many others are left out. For Sakhi, this means three things:</p>
+            <ul>
+                <li>Write down what we are assuming about the user, such as their language, internet and home.</li>
+                <li>Test in real homes with real noise, and not only in the lab.</li>
+                <li>Talk to users from the beginning, and not after the robot is finished.</li>
+            </ul>
+            <p>A robot is useful only if people trust it. We can learn how to earn that trust only by talking to them.</p>
+            <section class="references">
+                <h2>References</h2>
+                <ol>
+                    <li id="ref-1">P. Joshi, S. Santy, A. Budhiraja, K. Bali, M. Choudhury (2020). <a href="https://arxiv.org/abs/2004.09095" target="_blank" rel="noopener noreferrer">The State and Fate of Linguistic Diversity and Inclusion in the NLP World</a>. arXiv:2004.09095.</li>
+                    <li id="ref-2">A. Petrov, E. La Malfa, P. H. S. Torr, A. Bibi (2023). <a href="https://arxiv.org/abs/2305.15425" target="_blank" rel="noopener noreferrer">Language Model Tokenizers Introduce Unfairness Between Languages</a>. arXiv:2305.15425.</li>
+                    <li id="ref-3">O. Ahia, S. Kumar, H. Gonen, et al. (2023). <a href="https://arxiv.org/abs/2305.13707" target="_blank" rel="noopener noreferrer">Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models</a>. arXiv:2305.13707.</li>
+                    <li id="ref-4">A. Koenecke, A. Nam, E. Lake, et al. (2020). <a href="https://doi.org/10.1073/pnas.1915768117" target="_blank" rel="noopener noreferrer">Racial disparities in automated speech recognition</a>. PNAS, 117(14), 7684&ndash;7689.</li>
+                    <li id="ref-5">T. Javed, J. A. Nawale, E. I. George, et al. (2024). <a href="https://arxiv.org/abs/2403.01926" target="_blank" rel="noopener noreferrer">IndicVoices: Towards building an Inclusive Multilingual Speech Dataset for Indian Languages</a>. arXiv:2403.01926.</li>
+                    <li id="ref-6">H. Robinson, B. MacDonald, N. Kerse, E. Broadbent (2013). <a href="https://doi.org/10.1016/j.jamda.2013.02.007" target="_blank" rel="noopener noreferrer">The Psychosocial Effects of a Companion Robot: A Randomized Controlled Trial</a>. JAMDA, 14(9), 661&ndash;667.</li>
+                </ol>
+            </section>
+        </div>
+
+        <div class="post-nav">
+            <a class="back-link" href="../blogs.html">All posts</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page footer-row">
+            <span>&copy; <span id="year"></span> Harshitha Inampudi</span>
+            <nav class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="../research.html">Research</a>
+                <a href="../experience.html">Experience</a>
+                <a href="../musings.html">Musings</a>
+                <a href="https://github.com/Harsheys18" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

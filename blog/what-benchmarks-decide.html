@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c2a25">
+    <meta name="description" content="What a score shows, what it hides, and three examples from my own projects.">
+    <title>What Benchmarks Quietly Decide | Harshitha Inampudi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="p-post">
+    <header class="site-header">
+        <div class="page header-row">
+            <a href="../index.html" class="site-title">Harshitha Inampudi</a>
+            <nav class="site-nav">
+                <a href="../index.html">Home</a>
+                <a href="../research.html">Research</a>
+                <a href="../experience.html">Experience</a>
+                <a class="active" href="../blogs.html">Blogs</a>
+                <a href="../musings.html">Musings</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page page-narrow main">
+        <div class="band">
+        <a class="back-link" href="../blogs.html">All posts</a>
+
+        <div class="post-head">
+            <p class="blog-kicker"><span class="topic">Evaluation</span><span class="dot">&bull;</span><span>28 Aug 2026</span><span class="dot">&bull;</span><span>5 min read</span></p>
+            <h1 class="post-title">What Benchmarks Quietly Decide</h1>
+            <p class="post-standfirst">What a score shows, what it hides, and three examples from my own projects.</p>
+            <p class="post-updated">Expanded with references in December 2026</p>
+        </div>
+        </div>
+
+        <div class="post-body">
+            <p>A benchmark is a fixed test that we use to compare methods. It gives each method a score, and the method with the better score is called better. We need benchmarks, because without them we cannot compare anything.</p>
+            <p>But a score is a summary, and every summary leaves something out. If we train a method to improve the score, it can also learn to ignore whatever the score leaves out. There is a well-known sentence for this: "When a measure becomes a target, it ceases to be a good measure" <a class="cite" href="#ref-1">[1]</a>.</p>
+            <p>In this post I show this with three of my own projects: safe RL, image generation and a rover.</p>
+            <h2>Example 1: Safe RL</h2>
+            <p>In safe reinforcement learning, an agent has to do a task while avoiding hazards. Benchmarks such as Safety-Gymnasium <a class="cite" href="#ref-2">[2]</a> report two numbers: the total reward and the total cost. The cost goes up when the agent is in a hazard.</p>
+            <p>Suppose every step in a hazard adds a cost of 1, and look at two robots:</p>
+            <ul>
+                <li>Robot A touches the edge of a hazard 25 times and leaves immediately each time.</li>
+                <li>Robot B walks into one hazard and stays there for 25 steps.</li>
+            </ul>
+            <p>Both robots have a cost of 25, so the benchmark says they are equally safe. But if the hazard is a person, robot B is much worse. The total cost hides this difference.</p>
+            <p><strong>Random seeds.</strong> RL results also depend on luck. If we train the same method twice with different random seeds, we can get quite different scores. Henderson et al. <a class="cite" href="#ref-3">[3]</a> show that this makes it hard to tell if a new method is really better. Agarwal et al. <a class="cite" href="#ref-4">[4]</a> recommend that we report the uncertainty, and not only the mean. For example, suppose method A scores 80 and method B scores 82. If the score of one method changes by 10 between seeds, we cannot say that B is better.</p>
+            <h2>Example 2: Image generation</h2>
+            <p>Early this year we worked on diffusion models, which generate an image from a text prompt. A diffusion model starts from noise and removes it step by step. At each step, a number called the guidance scale <a class="cite" href="#ref-5">[5]</a> decides how strongly the image follows the prompt. Usually this number is fixed. We trained a small RL policy that chooses it at every step. Our policy does not change the diffusion model, unlike methods such as DPOK <a class="cite" href="#ref-6">[6]</a>, which fine-tune the model itself.</p>
+            <figure class="post-figure"><img src="../assets/figs/rl-diffusion.jpg" alt="Pairs of generated images: baseline on the left, RL-guided on the right" loading="lazy"><figcaption>From our project. In each pair, the left image uses fixed guidance and the right one uses the learned policy.</figcaption></figure>
+            <p>To train the policy, we need a reward that says how good an image is. There is no single number for this, so we combined four terms:</p>
+            <ul>
+                <li><strong>CLIP score</strong> <a class="cite" href="#ref-7">[7]</a>: how well the image matches the prompt.</li>
+                <li><strong>LPIPS</strong> <a class="cite" href="#ref-8">[8]</a>: how similar two images look to a person.</li>
+                <li><strong>Diversity</strong>: whether the images are different from each other.</li>
+                <li><strong>Smoothness</strong>: whether the guidance changes slowly from step to step.</li>
+            </ul>
+            <p>We also have to choose a weight for each term. If we give more weight to CLIP, the images follow the prompt more closely. If we give more weight to diversity, they differ more. So the weights decide what a "good image" means.</p>
+            <p>Our policy improved the average CLIP score from 0.343 to 0.355, which is 3.4% better than fixed guidance. But CLIP was also a part of our reward. So a higher CLIP score alone does not prove that people will like the images more. Gao et al. <a class="cite" href="#ref-9">[9]</a> study this effect for language models. They find that if we optimise an approximate reward too much, the true quality can go down.</p>
+            <p><strong>FID.</strong> Another common score for images is FID <a class="cite" href="#ref-10">[10]</a>. It compares generated images with real images, using the features of a neural network called Inception. I used FID to compare noise schedules on MNIST, which is a dataset of handwritten digits. But Inception is trained on photos, so it may not be the best judge of digits. Jayasumana et al. <a class="cite" href="#ref-11">[11]</a> also show that FID sometimes disagrees with people, and that it changes with the number of images we use.</p>
+            <h2>Example 3: A rover in simulation</h2>
+            <p>This summer I wrote the software that lets a rover explore on its own in Gazebo, a robot simulator. In a simulator we can run the same test many times, and nothing breaks if the rover fails.</p>
+            <figure class="post-figure"><img src="../assets/figs/terrarover.jpg" alt="Simulated Martian terrain with rocks, seen from the rover camera" loading="lazy"><figcaption>A picture the rover took on its own while exploring in Gazebo.</figcaption></figure>
+            <p>But a simulator is also a benchmark. It contains only the problems that someone has added to it. If nobody added loose sand, we will never know that the rover gets stuck in sand.</p>
+            <p>One way to reduce this problem is domain randomization <a class="cite" href="#ref-12">[12]</a>. Instead of one simulated world, we use many, and change things like colours and textures at random. The model then learns to work in all of them, so the real world is less of a surprise. Tobin et al. trained an object detector in this way, using only simulated images, and it could locate real objects to within 1.5 cm.</p>
+            <h2>Are benchmarks still useful?</h2>
+            <p>Yes. Recht et al. <a class="cite" href="#ref-13">[13]</a> tested this for ImageNet, a very popular image benchmark. They made a new test set by following the same steps as the original one. The accuracy of the models dropped by 11% to 14%. But the models that were better on the old test were also better on the new test. So the benchmark was right about which model is better, but the exact accuracy did not carry over to new images.</p>
+            <p>The problem comes when we claim more than what we tested. Raji et al. <a class="cite" href="#ref-14">[14]</a> explain that a benchmark with a fixed set of tasks cannot measure "general" intelligence. But we often talk as if it does.</p>
+            <h2>Conclusion</h2>
+            <p>Benchmarks are useful, but a score answers only one question. These steps can help when we report results:</p>
+            <ul>
+                <li>Say what the score does not measure.</li>
+                <li>Show the worst case and the spread, along with the mean.</li>
+                <li>Use at least one score that was not used in training.</li>
+                <li>Look at some of the actual outputs, such as images or videos.</li>
+            </ul>
+            <section class="references">
+                <h2>References</h2>
+                <ol>
+                    <li id="ref-1">M. Strathern (1997). <a href="https://www.cambridge.org/core/journals/european-review/article/abs/improving-ratings-audit-in-the-british-university-system/FC2EE640C0C44E3DB87C29FB666E9AAB" target="_blank" rel="noopener noreferrer">&ldquo;Improving ratings&rdquo;: audit in the British University system</a>. <em>European Review</em>, 5(3), 305&ndash;321.</li>
+                    <li id="ref-2">J. Ji, B. Zhang, J. Zhou, et al. (2023). <a href="https://arxiv.org/abs/2310.12567" target="_blank" rel="noopener noreferrer">Safety-Gymnasium: A Unified Safe Reinforcement Learning Benchmark</a>. arXiv:2310.12567.</li>
+                    <li id="ref-3">P. Henderson, R. Islam, P. Bachman, J. Pineau, D. Precup, D. Meger (2017). <a href="https://arxiv.org/abs/1709.06560" target="_blank" rel="noopener noreferrer">Deep Reinforcement Learning that Matters</a>. arXiv:1709.06560.</li>
+                    <li id="ref-4">R. Agarwal, M. Schwarzer, P. S. Castro, A. Courville, M. G. Bellemare (2021). <a href="https://arxiv.org/abs/2108.13264" target="_blank" rel="noopener noreferrer">Deep Reinforcement Learning at the Edge of the Statistical Precipice</a>. arXiv:2108.13264.</li>
+                    <li id="ref-5">J. Ho, T. Salimans (2022). <a href="https://arxiv.org/abs/2207.12598" target="_blank" rel="noopener noreferrer">Classifier-Free Diffusion Guidance</a>. arXiv:2207.12598.</li>
+                    <li id="ref-6">Y. Fan, O. Watkins, Y. Du, et al. (2023). <a href="https://arxiv.org/abs/2305.16381" target="_blank" rel="noopener noreferrer">DPOK: Reinforcement Learning for Fine-tuning Text-to-Image Diffusion Models</a>. arXiv:2305.16381.</li>
+                    <li id="ref-7">J. Hessel, A. Holtzman, M. Forbes, R. Le Bras, Y. Choi (2021). <a href="https://arxiv.org/abs/2104.08718" target="_blank" rel="noopener noreferrer">CLIPScore: A Reference-free Evaluation Metric for Image Captioning</a>. arXiv:2104.08718.</li>
+                    <li id="ref-8">R. Zhang, P. Isola, A. A. Efros, E. Shechtman, O. Wang (2018). <a href="https://arxiv.org/abs/1801.03924" target="_blank" rel="noopener noreferrer">The Unreasonable Effectiveness of Deep Features as a Perceptual Metric</a>. arXiv:1801.03924.</li>
+                    <li id="ref-9">L. Gao, J. Schulman, J. Hilton (2022). <a href="https://arxiv.org/abs/2210.10760" target="_blank" rel="noopener noreferrer">Scaling Laws for Reward Model Overoptimization</a>. arXiv:2210.10760.</li>
+                    <li id="ref-10">M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler, S. Hochreiter (2017). <a href="https://arxiv.org/abs/1706.08500" target="_blank" rel="noopener noreferrer">GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium</a>. arXiv:1706.08500.</li>
+                    <li id="ref-11">S. Jayasumana, S. Ramalingam, A. Veit, D. Glasner, A. Chakrabarti, S. Kumar (2023). <a href="https://arxiv.org/abs/2401.09603" target="_blank" rel="noopener noreferrer">Rethinking FID: Towards a Better Evaluation Metric for Image Generation</a>. arXiv:2401.09603.</li>
+                    <li id="ref-12">J. Tobin, R. Fong, A. Ray, J. Schneider, W. Zaremba, P. Abbeel (2017). <a href="https://arxiv.org/abs/1703.06907" target="_blank" rel="noopener noreferrer">Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World</a>. arXiv:1703.06907.</li>
+                    <li id="ref-13">B. Recht, R. Roelofs, L. Schmidt, V. Shankar (2019). <a href="https://arxiv.org/abs/1902.10811" target="_blank" rel="noopener noreferrer">Do ImageNet Classifiers Generalize to ImageNet?</a>. arXiv:1902.10811.</li>
+                    <li id="ref-14">I. D. Raji, E. M. Bender, A. Paullada, E. Denton, A. Hanna (2021). <a href="https://arxiv.org/abs/2111.15366" target="_blank" rel="noopener noreferrer">AI and the Everything in the Whole Wide World Benchmark</a>. arXiv:2111.15366.</li>
+                </ol>
+            </section>
+        </div>
+
+        <div class="post-nav">
+            <a class="back-link" href="../blogs.html">All posts</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page footer-row">
+            <span>&copy; <span id="year"></span> Harshitha Inampudi</span>
+            <nav class="footer-links">
+                <a href="../index.html">Home</a>
+                <a href="../research.html">Research</a>
+                <a href="../experience.html">Experience</a>
+                <a href="../musings.html">Musings</a>
+                <a href="https://github.com/Harsheys18" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

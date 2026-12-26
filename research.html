@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c2a25">
+    <meta name="description" content="Research manuscripts and selected projects by Harshitha Inampudi: multi-robot planning, verification, robot learning and safe RL.">
+    <title>Research | Harshitha Inampudi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="p-research">
+    <header class="site-header">
+        <div class="page header-row">
+            <a href="index.html" class="site-title">Harshitha Inampudi</a>
+            <nav class="site-nav">
+                <a href="index.html">Home</a>
+                <a class="active" href="research.html">Research</a>
+                <a href="experience.html">Experience</a>
+                <a href="blogs.html">Blogs</a>
+                <a href="musings.html">Musings</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page main">
+        <div class="band">
+        <h1 class="page-title">Research</h1>
+        </div>
+
+        <section>
+            <p class="section-label">Manuscripts</p>
+        <article class="cv-entry has-figure">
+            <figure class="cv-figure"><a href="assets/figs/factorysim.jpg"><img src="assets/figs/factorysim.jpg" alt="Gazebo simulation of a factory floor with kitting, CNC, assembly and store stations" loading="lazy"></a><figcaption>FactorySim, our Gazebo model of the lab's mini-factory</figcaption></figure>
+            <div>
+                <div class="cv-head"><h3>Temporal Planning for Multi-Robot Teams</h3><span class="cv-date">2026</span></div>
+                <p class="cv-meta"><strong>H. Inampudi</strong>, N. Chebrolu &middot; Under review</p>
+                <ul>
+                    <li>An online planner where a GNN scores each free robot's feasible tasks on an event graph</li>
+                    <li>Trained with DAgger, then PPO: <strong>57%</strong> success at 3&times; timing noise, against 2% when planning offline</li>
+                    <li>On larger, unseen kitchens: <strong>71%</strong> success, against 44% for the rule-based scheduler it learned from</li>
+                </ul>
+            </div>
+        </article>
+        <article class="cv-entry has-figure">
+            <figure class="cv-figure"><a href="assets/figs/closure-certificates.png"><img src="assets/figs/closure-certificates.png" alt="Three plots of certified regions for a pendulum, an ordering property and a recurrence property" loading="lazy"></a><figcaption>Certified regions found by the method</figcaption></figure>
+            <div>
+                <div class="cv-head"><h3>Exact LP Synthesis of Closure Certificates for &omega;-Regular Specifications</h3><span class="cv-date">2026</span></div>
+                <p class="cv-meta"><strong>H. Inampudi</strong>, S. Akshay, S. Krishna &middot; In preparation</p>
+                <ul>
+                    <li>Showed why earlier numerical methods fail near a system's equilibrium</li>
+                    <li>Turned certificate synthesis into <strong>one linear program</strong>, with every result re-checked in exact arithmetic</li>
+                    <li>Solves published benchmarks in <strong>seconds</strong> (earlier methods: 10&ndash;110 min), including ReLU-network controllers</li>
+                </ul>
+            </div>
+        </article>
+        <article class="cv-entry has-figure">
+            <figure class="cv-figure"><a href="assets/figs/double-xgboost.png"><img src="assets/figs/double-xgboost.png" alt="Test error against number of trees for five boosting methods, with Double XGBoost lowest for small ensembles" loading="lazy"></a><figcaption>Test error on one of the synthetic datasets</figcaption></figure>
+            <div>
+                <div class="cv-head"><h3>When Do Depth-Wise Affine Models Help Gradient-Boosted Trees?</h3><span class="cv-date">2026</span></div>
+                <p class="cv-meta"><strong>H. Inampudi</strong>, P. Banka, S. Raman &middot; In preparation</p>
+                <ul>
+                    <li>Boosting where every tree node fits a closed-form linear model, summed along each example's path</li>
+                    <li>Proved that linear nodes converge faster on smooth functions</li>
+                    <li>Cut test error by <strong>14&ndash;22%</strong> relative to XGBoost on locally linear data</li>
+                </ul>
+            </div>
+        </article>
+        </section>
+
+        <section>
+            <p class="section-label">Selected Projects</p>
+        <article class="cv-entry has-figure">
+            <figure class="cv-figure"><video src="assets/figs/docking.mp4" poster="assets/figs/docking.jpg" controls muted loop playsinline preload="none" aria-label="Simulation of the robot driving to a socket and docking"></video><figcaption>Docking run in our simulator</figcaption></figure>
+            <div>
+                <div class="cv-head"><h3>Vision-Guided Charging-Dock Robot</h3><span class="cv-date">Aug &ndash; Nov 2026</span></div>
+                <p class="cv-meta">Design of Mechatronic Systems &middot; Prof. Prasanna S. Gandhi, IIT Bombay</p>
+                <ul>
+                    <li>Finds a power-strip outlet with a camera, fuses it with wheel odometry in an EKF, and drives the plug in</li>
+                    <li>Wrote the Tiva C firmware: wheel-speed PI loops, safety watchdog and lead-screw Z axis</li>
+                    <li>Controller docked 39/40 in simulation; the learned (DAgger) policy reached <strong>~80%</strong> over ~70 real trials</li>
+                </ul>
+            </div>
+        </article>
+        <article class="cv-entry">
+            <div>
+                <div class="cv-head"><h3>Localisation, SLAM and Exploration on a TurtleBot3</h3><span class="cv-date">Aug &ndash; Nov 2026</span></div>
+                <p class="cv-meta">Robot Perception and Learning &middot; <a href="https://www.cse.iitb.ac.in/~nived/" target="_blank" rel="noopener noreferrer">Prof. Nived Chebrolu</a>, IIT Bombay</p>
+                <ul>
+                    <li>EKF localisation and FastSLAM with ArUco tags on a real robot: <strong>4.0 cm</strong> mean error, 28&times; below odometry</li>
+                    <li>MCTS frontier exploration with A* paths: <strong>97.3%</strong> coverage in 446 s, against 90.4% in 984 s for greedy</li>
+                    <li>Trained navigation policies with behaviour cloning, DAgger, flow matching and REINFORCE</li>
+                </ul>
+            </div>
+        </article>
+        <article class="cv-entry">
+            <div>
+                <div class="cv-head"><h3>Attitude Estimation and Invariant-EKF SLAM on Lie Groups</h3><span class="cv-date">Aug &ndash; Nov 2026</span></div>
+                <p class="cv-meta">Estimation on Lie Groups &middot; Prof. Ravi Banavar, IIT Bombay</p>
+                <ul>
+                    <li>Derived a <strong>right-invariant EKF</strong> that stayed consistent in 2D SLAM, unlike standard EKF-SLAM</li>
+                    <li>SO(3) attitude estimation with TRIAD, a complementary filter and MEKF</li>
+                    <li>Kalman-filtered roll angle on an ESP32 with an LSM9DS1 IMU</li>
+                </ul>
+            </div>
+        </article>
+        <article class="cv-entry has-figure">
+            <figure class="cv-figure"><a href="assets/figs/dec-zoomsib.png"><img src="assets/figs/dec-zoomsib.png" alt="Cumulative regret curves: cooperating agents track a single agent closely while independent agents do far worse" loading="lazy"></a><figcaption>Cooperating agents (green) against independent ones (grey)</figcaption></figure>
+            <div>
+                <div class="cv-head"><h3>Dec-ZoomSIB: Decentralised Bandits without a Server</h3><span class="cv-date">Sep &ndash; Nov 2026</span></div>
+                <p class="cv-meta">Multi-Agent Machine Learning &middot; Prof. Avishek Ghosh, IIT Bombay</p>
+                <ul>
+                    <li>Proved regret lower bounds for agents that learn together without a central server</li>
+                    <li>Stayed within <strong>1.7&ndash;9.4%</strong> of a server's regret on 5 graph topologies, sending 4,600&times; fewer scalars than consensus</li>
+                </ul>
+            </div>
+        </article>
+        <article class="cv-entry has-figure">
+            <figure class="cv-figure"><a href="assets/figs/llm-safety.png"><img src="assets/figs/llm-safety.png" alt="Bar chart comparing the base model, safety teacher and two distilled models on safety, refusal and maths metrics" loading="lazy"></a><figcaption>Safety, refusals and maths accuracy (MOPD is ours)</figcaption></figure>
+            <div>
+                <div class="cv-head"><h3>Adding Safety to LLMs without the Alignment Tax</h3><span class="cv-date">Sep 2026 &ndash; Present</span></div>
+                <p class="cv-meta">Course project &middot; Prof. Ganesh Ramakrishnan, IIT Bombay &middot; continuing with BharatGen</p>
+                <ul>
+                    <li>Trained Qwen3-4B by multi-teacher on-policy distillation</li>
+                    <li>Needless refusals <strong>12.2% &rarr; 2.4%</strong>, jailbreak safety <strong>60% &rarr; 69%</strong>, with GSM8K accuracy within error of the base model</li>
+                    <li>Found that the learned safety still breaks under prefill attacks</li>
+                </ul>
+            </div>
+        </article>
+        <article class="cv-entry">
+            <div>
+                <div class="cv-head"><h3>Cross-Lingual Voice Cloning for Indian Languages</h3><span class="cv-date">Oct &ndash; Dec 2026</span></div>
+                <p class="cv-meta">Problem Statement Lead, Inter-IIT Tech Meet 15.0 &middot; Problem by Rime</p>
+                <ul>
+                    <li>Two prompts in OmniVoice for 4 languages: a native-accent clip sets the accent, the user's clip sets the voice</li>
+                    <li>Two-pass cycle training that needs no target-language recordings, plus Bhojpuri adaptation</li>
+                    <li>Halved the character error rate on the official test set (<strong>0.113 &rarr; 0.058</strong>)</li>
+                </ul>
+            </div>
+        </article>
+        <article class="cv-entry has-figure">
+            <figure class="cv-figure"><a href="assets/figs/wifi-rrm.png"><img src="assets/figs/wifi-rrm.png" alt="Two heatmaps of client positions and access points before and after reassignment" loading="lazy"></a><figcaption>Client load per area, from our team's report</figcaption></figure>
+            <div>
+                <div class="cv-head"><h3>Client-Centric Wi-Fi Management using Safe RL</h3><span class="cv-date">Oct &ndash; Dec 2025</span></div>
+                <p class="cv-meta">Inter-IIT Tech Meet 14.0 &middot; Problem by Arista Networks &middot; Top score among all IITs</p>
+                <ul>
+                    <li>Wrote the RL components of the team's system</li>
+                    <li>Thompson-sampling bandit for scan scheduling: <strong>89.9%</strong> busiest-channel tracking</li>
+                    <li>Constrained TD3 that tunes access-point power and bandwidth under retry-rate limits in ns-3</li>
+                </ul>
+            </div>
+        </article>
+        <article class="cv-entry has-figure">
+            <figure class="cv-figure"><a href="assets/figs/rl-diffusion.jpg"><img src="assets/figs/rl-diffusion.jpg" alt="Pairs of generated images: baseline on the left, RL-guided on the right" loading="lazy"></a><figcaption>Left of each pair: baseline. Right: ours</figcaption></figure>
+            <div>
+                <div class="cv-head"><h3>RL-Guided Control of Diffusion Denoising</h3><span class="cv-date">Jan &ndash; Apr 2026</span></div>
+                <p class="cv-meta">Advances in Intelligent and Learning Agents &middot; Prof. Shivaram Kalyanakrishnan, IIT Bombay</p>
+                <ul>
+                    <li>A REINFORCE policy sets the guidance scale and stochasticity at every denoising step</li>
+                    <li>Improved mean CLIP score by <strong>3.4%</strong> over fixed-scale guidance on Stable Diffusion v1.5</li>
+                </ul>
+                <p class="cv-link"><a class="repo-link" href="https://github.com/Harsheys18/rl-diffusion-project" target="_blank" rel="noopener noreferrer">Code</a></p>
+            </div>
+        </article>
+        <article class="cv-entry has-figure">
+            <figure class="cv-figure"><a href="assets/figs/terrarover.jpg"><img src="assets/figs/terrarover.jpg" alt="Simulated Martian terrain with rocks, seen from the rover camera" loading="lazy"></a><figcaption>Taken by the rover on its own while exploring in Gazebo</figcaption></figure>
+            <div>
+                <div class="cv-head"><h3>TerraROVER: Autonomous Planetary Rover</h3><span class="cv-date">Jun &ndash; Jul 2026</span></div>
+                <p class="cv-meta">Summer of Robotics &middot; Electronics and Robotics Club, IIT Bombay</p>
+                <ul>
+                    <li>ROS 2 autonomy stack for a six-wheeled rocker-bogie rover, with a C++ Ackermann controller</li>
+                    <li>EKF fusion of odometry and IMU, tuned Nav2, and frontier exploration with DBSCAN clustering</li>
+                </ul>
+                <p class="cv-link"><a class="repo-link" href="https://github.com/Harsheys18/TerraROVER_Summer_of_Robotics" target="_blank" rel="noopener noreferrer">Code</a></p>
+            </div>
+        </article>
+        <article class="cv-entry">
+            <div>
+                <div class="cv-head"><h3>Probabilistic Modelling and Bayesian Inference</h3><span class="cv-date">Oct &ndash; Dec 2025</span></div>
+                <p class="cv-meta">Probabilistic Foundations of AI &middot; Prof. Sunita Sarawagi, IIT Bombay</p>
+                <ul>
+                    <li>Trained DDPM and D3PM generative models on MNIST and compared noise schedules by FID</li>
+                    <li>Factorial HMM inference (exact and loopy BP), and Bayesian optimisation with GP surrogates</li>
+                </ul>
+            </div>
+        </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page footer-row">
+            <span>&copy; <span id="year"></span> Harshitha Inampudi</span>
+            <nav class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="experience.html">Experience</a>
+                <a href="blogs.html">Blogs</a>
+                <a href="musings.html">Musings</a>
+                <a href="https://github.com/Harsheys18" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
